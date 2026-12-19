@@ -493,6 +493,7 @@ a {
 }
 
 .sidebar-linkskelompok3 {
+    display: none;
     margin-bottom: 4px;
 }
 

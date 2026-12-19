@@ -20,14 +20,14 @@ $rupiah2513010779 = static function (int $nilai2513010779): string {
 };
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-    $nama2513010779 = $_POST['nama2513010779'];
-    $menuDipilih2513010779 = $_POST['menu2513010779'];
-    $jumlah2513010779 = (int) $_POST['jumlah2513010779'];
-    $meja2513010779 = (int) $_POST['meja2513010779'];
-    $metode2513010779 = $_POST['metode2513010779'];
+    $nama2513010779 = $_POST['nama2513010779'] ?? '';
+    $menuDipilih2513010779 = $_POST['menu2513010779'] ?? '';
+    $jumlah2513010779 = (int) ($_POST['jumlah2513010779'] ?? 1);
+    $meja2513010779 = (int) ($_POST['meja2513010779'] ?? 1);
+    $metode2513010779 = $_POST['metode2513010779'] ?? '';
     $catatan2513010779 = $_POST['catatan2513010779'] ?? '';
 
-    $hargaSatuan2513010779 = $menuHarga2513010779[$menuDipilih2513010779];
+    $hargaSatuan2513010779 = $menuHarga2513010779[$menuDipilih2513010779] ?? 0;
     $total2513010779 = $hargaSatuan2513010779 * $jumlah2513010779;
     ?>
     <section class="pembayaranPanelkelompok3 card" aria-labelledby="strukTitle2513010779">
@@ -35,11 +35,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         <h2 id="strukTitle2513010779">Ringkasan pembayaran</h2>
         <div class="pembayaranReceiptRowkelompok3">
             <span>Nama Pemesan</span>
-            <strong><?= htmlspecialchars($nama2513010779, ENT_QUOTES, 'UTF-8') ?></strong>
+            <strong><?= $nama2513010779 ?></strong>
         </div>
         <div class="pembayaranReceiptRowkelompok3">
             <span>Menu</span>
-            <strong><?= htmlspecialchars($menuDipilih2513010779, ENT_QUOTES, 'UTF-8') ?></strong>
+            <strong><?= $menuDipilih2513010779 ?></strong>
         </div>
         <div class="pembayaranReceiptRowkelompok3">
             <span>Harga Satuan</span>
@@ -55,12 +55,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         </div>
         <div class="pembayaranReceiptRowkelompok3">
             <span>Metode Pembayaran</span>
-            <strong><?= htmlspecialchars($metode2513010779, ENT_QUOTES, 'UTF-8') ?></strong>
+            <strong><?= $metode2513010779 ?></strong>
         </div>
         <?php if ($catatan2513010779 !== ''): ?>
             <div class="pembayaranReceiptRowkelompok3">
                 <span>Catatan</span>
-                <strong><?= htmlspecialchars($catatan2513010779, ENT_QUOTES, 'UTF-8') ?></strong>
+                <strong><?= $catatan2513010779 ?></strong>
             </div>
         <?php endif; ?>
         <p class="pembayaranReceiptTotalkelompok3">Total: <?= $rupiah2513010779($total2513010779) ?></p>
@@ -69,7 +69,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
     <section class="pembayaranPanelkelompok3 pembayaranSuccesskelompok3 card">
         <h2>Pembayaran berhasil dicatat!</h2>
-        <p>Terima kasih, <?= htmlspecialchars($nama2513010779, ENT_QUOTES, 'UTF-8') ?>. Pesanan Anda untuk Meja <?= $meja2513010779 ?> sudah tercatat.</p>
+        <p>Terima kasih, <?= $nama2513010779 ?>. Pesanan Anda untuk Meja <?= $meja2513010779 ?> sudah tercatat.</p>
     </section>
     <?php
     exit;
@@ -77,7 +77,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 ?>
 <section class="pembayaranWrapperkelompok3 container-sm" aria-labelledby="pembayaranTitlekelompok3">
     <section class="pembayaranPanelkelompok3 card">
-        <p class="pembayaranEyebrowkelompok3">Pembayaran — NIM 2513010779</p>
+        <p class="pembayaranEyebrowkelompok3">Pembayaran - NIM 2513010779</p>
         <h2 id="pembayaranTitlekelompok3">Pesan menu favorit</h2>
         <p class="pembayaranIntrokelompok3">Isi data pesanan untuk melihat ringkasan dan total pembayaran.</p>
         <img class="fotoProfil2513010779kelompok3" src="https://media1.tenor.com/m/YPs5Kl8GOu8AAAAd/curren-chan-uma-musume.gif" alt="GIF profil sementara Curren-chan" width="160" height="160" />
@@ -93,8 +93,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 <select class="form-select" id="menu2513010779" name="menu2513010779" required>
                     <option value="">Pilih menu</option>
                     <?php foreach ($menuHarga2513010779 as $namaMenu2513010779 => $harga2513010779): ?>
-                        <option value="<?= htmlspecialchars($namaMenu2513010779, ENT_QUOTES, 'UTF-8') ?>">
-                            <?= htmlspecialchars($namaMenu2513010779, ENT_QUOTES, 'UTF-8') ?> — <?= $rupiah2513010779($harga2513010779) ?>
+                        <option value="<?= $namaMenu2513010779 ?>">
+                            <?= $namaMenu2513010779 ?> - <?= $rupiah2513010779($harga2513010779) ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -115,8 +115,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 <select class="form-select" id="metode2513010779" name="metode2513010779" required>
                     <option value="">Pilih metode pembayaran</option>
                     <?php foreach ($metodeList2513010779 as $metodeItem2513010779): ?>
-                        <option value="<?= htmlspecialchars($metodeItem2513010779, ENT_QUOTES, 'UTF-8') ?>">
-                            <?= htmlspecialchars($metodeItem2513010779, ENT_QUOTES, 'UTF-8') ?>
+                        <option value="<?= $metodeItem2513010779 ?>">
+                            <?= $metodeItem2513010779 ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -128,7 +128,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             </label>
 
             <div class="pembayaranActions2513010779">
-                <button class="pembayaranButtonkelompok3 btn btn-danger" id="kirim2513010779" name="kirim2513010779" type="submit">
+                <button class="pembayaranButtonkelompok3 btn btn-danger" id="kirim2513010779" name="kirim2513010779" type="button">
                     Bayar dan tampilkan struk
                 </button>
                 <button class="pembayaranResetButtonkelompok3 btn btn-outline-secondary" id="hapus2513010779" name="hapus2513010779" type="button">
@@ -142,22 +142,26 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 </section>
 
 <script>
-    $(function () {
-        $('#form2513010779').off('submit').on('submit', function (e) {
-            e.preventDefault();
+    $(document).ready(function () {
+        $("#kirim2513010779").click(function () {
+            if (!$("#form2513010779")[0].reportValidity()) {
+                return;
+            }
 
-            $.post('form_mahasiswa/2513010779.php', $(this).serialize(), function (hasil) {
-                $('#output2513010779')
-                    .empty()
-                    .html(hasil)
-                    .addClass('outputAktif2513010779 outputTampil2513010779');
+            $.ajax({
+                url: "form_mahasiswa/2513010779.php",
+                type: "POST",
+                data: $("#form2513010779").serialize(),
+                success: function (result) {
+                    $("#output2513010779").html(result);
+                    $("#output2513010779").addClass("outputAktif2513010779 outputTampil2513010779");
+                }
             });
         });
 
-        $('#hapus2513010779').off('click').on('click', function () {
-            $('#output2513010779')
-                .empty()
-                .removeClass('outputAktif2513010779 outputTampil2513010779');
+        $("#hapus2513010779").click(function () {
+            $("#output2513010779").empty();
+            $("#output2513010779").removeClass("outputAktif2513010779 outputTampil2513010779");
         });
     });
 </script>

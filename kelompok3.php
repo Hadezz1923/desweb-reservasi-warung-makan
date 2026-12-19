@@ -21,7 +21,7 @@ if ($konten === 'beranda') {
             </p>
 
             <div class="hero-actionskelompok3">
-                <a class="buttonkelompok3 button-secondarykelompok3" href="#menukelompok3" data-load="kelompok3.php?konten=menu">
+                <a class="buttonkelompok3 button-secondarykelompok3" id="btnLihatMenuKelompok3" href="#menukelompok3">
                     Lihat Menu
                 </a>
             </div>
@@ -86,6 +86,17 @@ if ($konten === 'beranda') {
             </p>
         </article>
     </section>
+
+    <script>
+        $(document).ready(function () {
+            $("#btnLihatMenuKelompok3").click(function (e) {
+                e.preventDefault();
+                $("#kontenUtamakelompok3").load("kelompok3.php?konten=menu");
+                $("#menuJelajahiKelompok3 a").removeClass("is-active");
+                $("#menuMakananKelompok3").addClass("is-active");
+            });
+        });
+    </script>
     <?php
     exit;
 }
@@ -202,20 +213,46 @@ if ($konten === 'reservasi') {
         </div>
 
         <div class="reservasi-gridkelompok3">
-            <a class="reservasi-cardkelompok3" href="#homekelompok3" data-load="kelompok3.php?konten=beranda">
+            <a class="reservasi-cardkelompok3" id="btnKembaliKelompok3" href="#homekelompok3">
                 Kembali
             </a>
-            <a class="reservasi-cardkelompok3" href="#booking" data-load="kelompok3.php?konten=booking">
+            <a class="reservasi-cardkelompok3" id="btnBookingKelompok3" href="#booking">
                 Booking Meja
             </a>
-            <a class="reservasi-cardkelompok3" href="#pre-order" data-load="kelompok3.php?konten=pre-order">
+            <a class="reservasi-cardkelompok3" id="btnPreOrderKelompok3" href="#pre-order">
                 Pre-Order
             </a>
-            <a class="reservasi-cardkelompok3" href="#pembayaran" data-load="form_mahasiswa/2513010779.php">
+            <a class="reservasi-cardkelompok3" id="btnPembayaranKelompok3" href="#pembayaran">
                 Pembayaran
             </a>
         </div>
     </section>
+
+    <script>
+        $(document).ready(function () {
+            $("#btnKembaliKelompok3").click(function (e) {
+                e.preventDefault();
+                $("#kontenUtamakelompok3").load("kelompok3.php?konten=beranda");
+                $("#menuJelajahiKelompok3 a").removeClass("is-active");
+                $("#menuBerandaKelompok3").addClass("is-active");
+            });
+
+            $("#btnBookingKelompok3").click(function (e) {
+                e.preventDefault();
+                $("#kontenUtamakelompok3").load("kelompok3.php?konten=booking");
+            });
+
+            $("#btnPreOrderKelompok3").click(function (e) {
+                e.preventDefault();
+                $("#kontenUtamakelompok3").load("kelompok3.php?konten=pre-order");
+            });
+
+            $("#btnPembayaranKelompok3").click(function (e) {
+                e.preventDefault();
+                $("#kontenUtamakelompok3").load("form_mahasiswa/2513010779.php");
+            });
+        });
+    </script>
     <?php
     exit;
 }
@@ -296,7 +333,7 @@ if ($konten === 'pre-order') {
 
     <header class="site-headerkelompok3">
         <div class="navbarkelompok3">
-            <a class="brandkelompok3" href="#homekelompok3" data-load="kelompok3.php?konten=beranda">
+            <a class="brandkelompok3" id="brandBerandaKelompok3" href="#homekelompok3">
                 <img src="assets/images/logo_persegi.png" alt="">
                 <span>WARUNG MAKAN<strong>MB DINA</strong></span>
             </a>
@@ -312,18 +349,16 @@ if ($konten === 'pre-order') {
                             type="button"
                             class="sidebar-dropdown-togglekelompok3"
                             id="toggleJelajahiKelompok3"
-                            aria-expanded="false"
-                            aria-controls="menuJelajahiKelompok3"
                         >
                             <span>JELAJAHI WARUNG</span>
                         </button>
                         <h2>Rasa dekat,<br />pilihan lengkap.</h2>
                         <nav class="sidebar-linkskelompok3" id="menuJelajahiKelompok3" aria-label="Navigasi konten">
-                            <a href="#homekelompok3" class="is-active" data-load="kelompok3.php?konten=beranda">Beranda</a>
-                            <a href="#menukelompok3" data-load="kelompok3.php?konten=menu">Menu</a>
-                            <a href="#gallerykelompok3" data-load="kelompok3.php?konten=galeri">Galeri hidangan</a>
-                            <a href="#reservasiKelompok3" data-load="kelompok3.php?konten=reservasi">Reservasi</a>
-                            <a href="#tentangkelompok3" data-load="kelompok3.php?konten=tentang">Tentang kami</a>
+                            <a id="menuBerandaKelompok3" href="#homekelompok3" class="is-active">Beranda</a>
+                            <a id="menuMakananKelompok3" href="#menukelompok3">Menu</a>
+                            <a id="menuGaleriKelompok3" href="#gallerykelompok3">Galeri hidangan</a>
+                            <a id="menuReservasiKelompok3" href="#reservasiKelompok3">Reservasi</a>
+                            <a id="menuTentangKelompok3" href="#tentangkelompok3">Tentang kami</a>
                         </nav>
                     </div>
                 </aside>
@@ -346,39 +381,54 @@ if ($konten === 'pre-order') {
         </p>
     </footer>
 
-    <!-- jQuery & Bootstrap JavaScript -->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- jQuery dan Bootstrap JavaScript -->
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 
     <script>
-        $(function () {
-            function muatKontenKelompok3(url) {
-                $('#kontenUtamakelompok3').load(url);
-            }
+        $(document).ready(function () {
+            // Memuat konten awal Beranda menggunakan .load()
+            $("#kontenUtamakelompok3").load("kelompok3.php?konten=beranda");
 
-            // Muat konten awal (Beranda) menggunakan jQuery .load()
-            muatKontenKelompok3('kelompok3.php?konten=beranda');
-
-            // Dropdown JELAJAHI WARUNG menggunakan jQuery
-            $('#menuJelajahiKelompok3').hide();
-
-            $('#toggleJelajahiKelompok3').on('click', function () {
-                var isExpanded = $(this).attr('aria-expanded') === 'true';
-                $(this)
-                    .toggleClass('is-open')
-                    .attr('aria-expanded', String(!isExpanded));
-                $('#menuJelajahiKelompok3').stop(true, true).slideToggle(200);
+            // Toggle dropdown menu menggunakan .slideToggle()
+            $("#toggleJelajahiKelompok3").click(function () {
+                $("#menuJelajahiKelompok3").slideToggle();
             });
 
-            // Delegasi klik semua link yang memuat konten via .load()
-            $(document).on('click', '[data-load]', function (e) {
+            // Memuat setiap konten menu menggunakan .load()
+            $("#brandBerandaKelompok3, #menuBerandaKelompok3").click(function (e) {
                 e.preventDefault();
-                var targetUrl = $(this).data('load');
+                $("#kontenUtamakelompok3").load("kelompok3.php?konten=beranda");
+                $("#menuJelajahiKelompok3 a").removeClass("is-active");
+                $("#menuBerandaKelompok3").addClass("is-active");
+            });
 
-                $('#menuJelajahiKelompok3 a').removeClass('is-active');
-                $('#menuJelajahiKelompok3 a[data-load="' + targetUrl + '"]').addClass('is-active');
+            $("#menuMakananKelompok3").click(function (e) {
+                e.preventDefault();
+                $("#kontenUtamakelompok3").load("kelompok3.php?konten=menu");
+                $("#menuJelajahiKelompok3 a").removeClass("is-active");
+                $("#menuMakananKelompok3").addClass("is-active");
+            });
 
-                muatKontenKelompok3(targetUrl);
+            $("#menuGaleriKelompok3").click(function (e) {
+                e.preventDefault();
+                $("#kontenUtamakelompok3").load("kelompok3.php?konten=galeri");
+                $("#menuJelajahiKelompok3 a").removeClass("is-active");
+                $("#menuGaleriKelompok3").addClass("is-active");
+            });
+
+            $("#menuReservasiKelompok3").click(function (e) {
+                e.preventDefault();
+                $("#kontenUtamakelompok3").load("kelompok3.php?konten=reservasi");
+                $("#menuJelajahiKelompok3 a").removeClass("is-active");
+                $("#menuReservasiKelompok3").addClass("is-active");
+            });
+
+            $("#menuTentangKelompok3").click(function (e) {
+                e.preventDefault();
+                $("#kontenUtamakelompok3").load("kelompok3.php?konten=tentang");
+                $("#menuJelajahiKelompok3 a").removeClass("is-active");
+                $("#menuTentangKelompok3").addClass("is-active");
             });
         });
     </script>
