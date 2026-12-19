@@ -7,6 +7,11 @@
     --red: #c90f2f;
     --red-dark: #a90926;
     --white: #fffefd;
+
+    /* Warna tambahan */
+    --orange: #e67e22;
+    --orange-dark: #d35400;
+    --border-soft: #dfcdb8;
 }
 
 * {
@@ -314,6 +319,8 @@ a {
     color: var(--brown-soft);
 }
 
+/*=== kolom 2 / 662 ===*/
+
 .menu-gridkelompok3 {
     margin-bottom: 0;
 }
@@ -365,7 +372,7 @@ a {
     background: #ffe7d7;
 }
 
-.reservasi-herokelompok3{
+.reservasi-herokelompok3 {
     padding-top: 70px;
     padding-bottom: 82px;
     border-top: 1px solid #efdfc8;
@@ -399,7 +406,6 @@ a {
     text-decoration: none;
     transition: background 160ms ease, transform 160ms ease;
 }
-
 
 .about-sectionkelompok3 .eyebrowkelompok3 {
     margin-bottom: 10px;
@@ -443,32 +449,72 @@ a {
     background: var(--white);
 }
 
-.sidebar-panelkelompok3 .eyebrowkelompok3 {
-    margin-bottom: 10px;
-    font-size: 11px;
+.sidebar-dropdown-togglekelompok3 {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border: 1px solid #f1d9be;
+    border-radius: 10px;
+    background: #fff7eb;
+    color: var(--red);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease;
+}
+
+.sidebar-dropdown-togglekelompok3:hover,
+.sidebar-dropdown-togglekelompok3.is-open {
+    border-color: var(--red);
+    background: #ffeede;
+}
+
+.sidebar-dropdown-iconkelompok3 {
+    display: inline-block;
+    font-size: 14px;
+    line-height: 1;
+    transition: transform 200ms ease;
+}
+
+.sidebar-dropdown-togglekelompok3.is-open .sidebar-dropdown-iconkelompok3 {
+    transform: rotate(180deg);
 }
 
 .sidebar-panelkelompok3 h2 {
-    margin: 0 0 20px;
+    margin: 0 0 16px;
     font-size: 23px;
     line-height: 1.2;
 }
 
 .sidebar-linkskelompok3 {
-    display: grid;
-    gap: 4px;
+    display: none;
+    margin-bottom: 4px;
 }
 
 .sidebar-linkskelompok3 a {
+    display: block;
+    margin-bottom: 4px;
     padding: 9px 10px;
     border-radius: 8px;
     color: var(--brown-soft);
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
+    transition: background 160ms ease, color 160ms ease;
 }
 
-.sidebar-linkskelompok3 a:hover {
+.sidebar-linkskelompok3 a:last-child {
+    margin-bottom: 0;
+}
+
+.sidebar-linkskelompok3 a:hover,
+.sidebar-linkskelompok3 a.is-active {
     background: #fff3df;
     color: var(--red);
 }
@@ -628,10 +674,6 @@ a {
     .sidebar-panelkelompok3 {
         position: static;
     }
-
-    .sidebar-linkskelompok3 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
 @media (max-width: 390px) {
@@ -664,103 +706,294 @@ a {
 }
 
 /* === KHUSUS PRE-ORDER 2413010662 - CARD PUTIH TENGAH === */
+
 .preOrderWrapperkelompok3,
-.pembayaranWrapperkelompok3{
-    width:min(100% - 32px, 760px);
-    margin:40px auto;
-    padding:0;
+.pembayaranWrapperkelompok3 {
+    width: min(100% - 32px, 760px);
+    margin: 40px auto;
+    padding: 0;
 }
+
 .preOrderPanelkelompok3,
-.pembayaranPanelkelompok3{
-    background:#fffefd;
-    padding:32px;
-    border-radius:20px;
-    border:1px solid rgba(100,63,39,.08);
-    box-shadow:0 12px 34px rgba(83,52,27,.08);
+.pembayaranPanelkelompok3 {
+    background: #fffefd;
+    padding: 32px;
+    border-radius: 20px;
+    border: 1px solid rgba(100, 63, 39, .08);
+    box-shadow: 0 12px 34px rgba(83, 52, 27, .08);
 }
+
 .preOrderEyebrowkelompok3,
-.pembayaranEyebrowkelompok3{
-    margin:0 0 8px;
-    color:var(--red);
-    font-size:12px;
-    font-weight:800;
-    letter-spacing:.08em;
-    text-transform:uppercase;
+.pembayaranEyebrowkelompok3 {
+    margin: 0 0 8px;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
 }
+
 .preOrderPanelkelompok3 h2,
-.pembayaranPanelkelompok3 h2{
-    margin:0 0 12px;
-    font-size:32px;
-    line-height:1.1;
-    color:var(--brown);
+.pembayaranPanelkelompok3 h2 {
+    margin: 0 0 12px;
+    font-size: 32px;
+    line-height: 1.1;
+    color: var(--brown);
 }
+
 .preOrderIntrokelompok3,
-.pembayaranIntrokelompok3{
-    margin:0;
-    color:var(--brown-soft);
-    font-size:14px;
-    line-height:1.6;
+.pembayaranIntrokelompok3 {
+    margin: 0;
+    color: var(--brown-soft);
+    font-size: 14px;
+    line-height: 1.6;
 }
+
 .preOrderFormkelompok3,
-.pembayaranFormkelompok3{
-    display:grid;
-    gap:16px;
-    margin-top:24px;
+.pembayaranFormkelompok3 {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
 }
+
 .preOrderFormkelompok3 label,
-.pembayaranFormkelompok3 label{
-    display:grid;
-    gap:8px;
-    font-weight:700;
-    font-size:14px;
-    color:var(--brown);
+.pembayaranFormkelompok3 label {
+    display: grid;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--brown);
 }
+
 .preOrderFormkelompok3 input,
 .preOrderFormkelompok3 select,
 .preOrderFormkelompok3 textarea,
 .pembayaranFormkelompok3 input,
 .pembayaranFormkelompok3 select,
-.pembayaranFormkelompok3 textarea{
-    width:100%;
-    min-height:48px;
-    padding:12px 14px;
-    border:1px solid #e7d5c0;
-    border-radius:12px;
-    background:#fff;
-    font:inherit;
-    color:var(--brown);
+.pembayaranFormkelompok3 textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #e7d5c0;
+    border-radius: 12px;
+    background: #fff;
+    font: inherit;
+    color: var(--brown);
 }
+
 .preOrderFormkelompok3 textarea,
-.pembayaranFormkelompok3 textarea{min-height:100px;resize:vertical}
+.pembayaranFormkelompok3 textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
 .preOrderButtonkelompok3,
-.pembayaranButtonkelompok3{
-    min-height:52px;
-    border:0;
-    border-radius:12px;
-    background:var(--red);
-    color:#fff;
-    font-weight:800;
-    font-size:15px;
-    cursor:pointer;
-    margin-top:8px;
+.pembayaranButtonkelompok3 {
+    min-height: 52px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--red);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 8px;
 }
+
 .preOrderButtonkelompok3:hover,
-.pembayaranButtonkelompok3:hover{background:var(--red-dark)}
+.pembayaranButtonkelompok3:hover {
+    background: var(--red-dark);
+}
+
 .preOrderErrorkelompok3,
-.pembayaranErrorkelompok3{
-    background:#fff0f0;
-    color:var(--red-dark);
-    padding:12px 14px;
-    border-radius:10px;
-    font-size:14px;
+.pembayaranErrorkelompok3 {
+    background: #fff0f0;
+    color: var(--red-dark);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
 }
+
 .preOrderReceiptRowkelompok3,
-.pembayaranReceiptRowkelompok3{
-    display:flex;
-    justify-content:space-between;
-    gap:12px;
-    padding:12px 0;
-    border-bottom:1px solid #f0dfc8;
+.pembayaranReceiptRowkelompok3 {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0dfc8;
 }
+
 .preOrderSuccesskelompok3,
-.pembayaranSuccesskelompok3{border-color:#b7ddbe;background:#f1fff3}
+.pembayaranSuccesskelompok3 {
+    border-color: #b7ddbe;
+    background: #f1fff3;
+}
+
+.pembayaranSuccesskelompok3 h2 {
+    color: #26733a;
+}
+
+.fotoProfil2513010779kelompok3 {
+    display: block;
+    width: 160px;
+    height: 160px;
+    margin: 20px 0;
+    border: 4px solid #ffe8df;
+    border-radius: 8px;
+    object-fit: cover;
+    object-position: center;
+}
+
+@media (max-width: 350px) {
+    .fotoProfil2513010779kelompok3 {
+        border-radius: 50%;
+    }
+}
+
+.pembayaranActions2513010779 {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.pembayaranActions2513010779 .pembayaranButtonkelompok3 {
+    margin-top: 0;
+}
+
+.pembayaranResetButtonkelompok3 {
+    min-height: 52px;
+    padding: 0 20px;
+    border: 1px solid #dfcdb8;
+    border-radius: 12px;
+    background: #fff7eb;
+    color: var(--brown);
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.pembayaranResetButtonkelompok3:hover {
+    border-color: var(--red);
+    background: #fff0f0;
+    color: var(--red);
+}
+
+.pembayaranReceiptTotalkelompok3 {
+    margin: 14px 0 6px;
+    color: var(--red);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.pembayaranReceiptNotekelompok3 {
+    margin: 0;
+    color: var(--brown-soft);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Style yang diterapkan melalui jQuery .addClass() pada #output2513010779 */
+.outputAktif2513010779 {
+    display: grid;
+    gap: 18px;
+    margin-top: 24px;
+    padding: 20px;
+    border: 2px solid #b7ddbe;
+    border-radius: 22px;
+    background: #f7fff8;
+    box-shadow: 0 12px 30px rgba(38, 115, 58, 0.1);
+}
+
+.outputTampil2513010779 {
+    animation: fadeInOutput2513010779 220ms ease;
+}
+
+@keyframes fadeInOutput2513010779 {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 720px) {
+    .pembayaranActions2513010779 {
+        grid-template-columns: 1fr;
+    }
+
+    .pembayaranReceiptRowkelompok3 {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
+/* =========================================
+   GALLERY UTS - KELOMPOK GANJIL
+========================================= */
+
+.gallery-sectionkelompok3 {
+    padding-top: 65px;
+    padding-bottom: 70px;
+    border-top: 1px solid #efdfc8;
+}
+
+.gallery-gridkelompok3 {
+    margin-top: 28px;
+}
+
+.gallery-gridkelompok3 > .gallery-itemkelompok3 {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+}
+
+.gallery-itemkelompok3 img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 15px;
+    background: var(--cream-dark);
+    transition: transform 0.3s ease;
+}
+
+.gallery-itemkelompok3 img:hover {
+    transform: scale(1.03);
+}
+
+/* Layar di atas 768px: 3 kolom */
+
+@media (min-width: 769px) {
+    .gallery-gridkelompok3 > .gallery-itemkelompok3 {
+        flex: 0 0 33.333333%;
+        width: 33.333333%;
+    }
+}
+
+/* Layar di atas 992px: 4 kolom */
+
+@media (min-width: 993px) {
+    .gallery-gridkelompok3 > .gallery-itemkelompok3 {
+        flex: 0 0 25%;
+        width: 25%;
+    }
+}
+
+/* Tampilan HP */
+
+@media (max-width: 720px) {
+    .gallery-sectionkelompok3 {
+        padding-top: 45px;
+        padding-bottom: 50px;
+    }
+
+    .gallery-itemkelompok3 img {
+        height: 200px;
+    }
+}
