@@ -6,7 +6,6 @@ if ($konten === 'beranda') {
     <section class="herokelompok3 section-wrapkelompok3" id="homekelompok3">
         <div class="hero-copykelompok3">
             <p class="eyebrowkelompok3">
-                <span>✦</span>
                 HANGAT, LEZAT, DAN SELALU DIRINDUKAN
             </p>
 
@@ -23,21 +22,19 @@ if ($konten === 'beranda') {
 
             <div class="hero-actionskelompok3">
                 <a class="buttonkelompok3 button-secondarykelompok3" href="#menukelompok3" data-load="kelompok3.php?konten=menu">
-                    ⌕ Lihat Menu
+                    Lihat Menu
                 </a>
             </div>
 
             <div class="feature-listkelompok3">
                 <div class="feature-cardkelompok3">
-                    <span class="feature-iconkelompok3">⚡</span>
                     <span>
-                        <strong>Cepat &amp; Praktis</strong>
+                        <strong>Cepat dan Praktis</strong>
                         <small>Pesan tanpa antre</small>
                     </span>
                 </div>
 
                 <div class="feature-cardkelompok3">
-                    <span class="feature-iconkelompok3 feature-icon-pinkkelompok3">♨</span>
                     <span>
                         <strong>Dimasak Segar</strong>
                         <small>Hangat setiap hari</small>
@@ -45,7 +42,6 @@ if ($konten === 'beranda') {
                 </div>
 
                 <div class="feature-cardkelompok3">
-                    <span class="feature-iconkelompok3 feature-icon-coralkelompok3">♡</span>
                     <span>
                         <strong>Rasa Rumahan</strong>
                         <small>Dibuat dengan hati</small>
@@ -320,7 +316,6 @@ if ($konten === 'pre-order') {
                             aria-controls="menuJelajahiKelompok3"
                         >
                             <span>JELAJAHI WARUNG</span>
-                            <span class="sidebar-dropdown-iconkelompok3" aria-hidden="true">▾</span>
                         </button>
                         <h2>Rasa dekat,<br />pilihan lengkap.</h2>
                         <nav class="sidebar-linkskelompok3" id="menuJelajahiKelompok3" aria-label="Navigasi konten">
@@ -328,10 +323,8 @@ if ($konten === 'pre-order') {
                             <a href="#menukelompok3" data-load="kelompok3.php?konten=menu">Menu</a>
                             <a href="#gallerykelompok3" data-load="kelompok3.php?konten=galeri">Galeri hidangan</a>
                             <a href="#reservasiKelompok3" data-load="kelompok3.php?konten=reservasi">Reservasi</a>
-                            <a href="#pembayaran2513010779" data-load="form_mahasiswa/2513010779.php">Pembayaran</a>
                             <a href="#tentangkelompok3" data-load="kelompok3.php?konten=tentang">Tentang kami</a>
                         </nav>
-                        <a class="sidebar-ctakelompok3" href="#booking" data-load="kelompok3.php?konten=booking">Booking meja</a>
                     </div>
                 </aside>
 
@@ -348,7 +341,7 @@ if ($konten === 'pre-order') {
 
     <footer class="site-footerkelompok3 section-wrapkelompok3">
         <p>
-            © 2026 Warung Makan Mb Dina.
+            2026 Warung Makan Mb Dina.
             Rasa rumahan, selalu dirindukan.
         </p>
     </footer>
