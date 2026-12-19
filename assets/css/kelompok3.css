@@ -449,32 +449,71 @@ a {
     background: var(--white);
 }
 
-.sidebar-panelkelompok3 .eyebrowkelompok3 {
-    margin-bottom: 10px;
-    font-size: 11px;
+.sidebar-dropdown-togglekelompok3 {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border: 1px solid #f1d9be;
+    border-radius: 10px;
+    background: #fff7eb;
+    color: var(--red);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease;
+}
+
+.sidebar-dropdown-togglekelompok3:hover,
+.sidebar-dropdown-togglekelompok3.is-open {
+    border-color: var(--red);
+    background: #ffeede;
+}
+
+.sidebar-dropdown-iconkelompok3 {
+    display: inline-block;
+    font-size: 14px;
+    line-height: 1;
+    transition: transform 200ms ease;
+}
+
+.sidebar-dropdown-togglekelompok3.is-open .sidebar-dropdown-iconkelompok3 {
+    transform: rotate(180deg);
 }
 
 .sidebar-panelkelompok3 h2 {
-    margin: 0 0 20px;
+    margin: 0 0 16px;
     font-size: 23px;
     line-height: 1.2;
 }
 
 .sidebar-linkskelompok3 {
-    display: grid;
-    gap: 4px;
+    margin-bottom: 4px;
 }
 
 .sidebar-linkskelompok3 a {
+    display: block;
+    margin-bottom: 4px;
     padding: 9px 10px;
     border-radius: 8px;
     color: var(--brown-soft);
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
+    transition: background 160ms ease, color 160ms ease;
 }
 
-.sidebar-linkskelompok3 a:hover {
+.sidebar-linkskelompok3 a:last-child {
+    margin-bottom: 0;
+}
+
+.sidebar-linkskelompok3 a:hover,
+.sidebar-linkskelompok3 a.is-active {
     background: #fff3df;
     color: var(--red);
 }
@@ -634,10 +673,6 @@ a {
     .sidebar-panelkelompok3 {
         position: static;
     }
-
-    .sidebar-linkskelompok3 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
 @media (max-width: 390px) {
@@ -791,6 +826,110 @@ a {
 .pembayaranSuccesskelompok3 {
     border-color: #b7ddbe;
     background: #f1fff3;
+}
+
+.pembayaranSuccesskelompok3 h2 {
+    color: #26733a;
+}
+
+.fotoProfil2513010779kelompok3 {
+    display: block;
+    width: 160px;
+    height: 160px;
+    margin: 20px 0;
+    border: 4px solid #ffe8df;
+    border-radius: 8px;
+    object-fit: cover;
+    object-position: center;
+}
+
+@media (max-width: 350px) {
+    .fotoProfil2513010779kelompok3 {
+        border-radius: 50%;
+    }
+}
+
+.pembayaranActions2513010779 {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.pembayaranActions2513010779 .pembayaranButtonkelompok3 {
+    margin-top: 0;
+}
+
+.pembayaranResetButtonkelompok3 {
+    min-height: 52px;
+    padding: 0 20px;
+    border: 1px solid #dfcdb8;
+    border-radius: 12px;
+    background: #fff7eb;
+    color: var(--brown);
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.pembayaranResetButtonkelompok3:hover {
+    border-color: var(--red);
+    background: #fff0f0;
+    color: var(--red);
+}
+
+.pembayaranReceiptTotalkelompok3 {
+    margin: 14px 0 6px;
+    color: var(--red);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.pembayaranReceiptNotekelompok3 {
+    margin: 0;
+    color: var(--brown-soft);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Style yang diterapkan melalui jQuery .addClass() pada #output2513010779 */
+.outputAktif2513010779 {
+    display: grid;
+    gap: 18px;
+    margin-top: 24px;
+    padding: 20px;
+    border: 2px solid #b7ddbe;
+    border-radius: 22px;
+    background: #f7fff8;
+    box-shadow: 0 12px 30px rgba(38, 115, 58, 0.1);
+}
+
+.outputTampil2513010779 {
+    animation: fadeInOutput2513010779 220ms ease;
+}
+
+@keyframes fadeInOutput2513010779 {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 720px) {
+    .pembayaranActions2513010779 {
+        grid-template-columns: 1fr;
+    }
+
+    .pembayaranReceiptRowkelompok3 {
+        flex-direction: column;
+        gap: 4px;
+    }
 }
 
 /* =========================================
