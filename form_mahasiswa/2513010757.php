@@ -90,17 +90,7 @@ if (!empty($reservasiBookingStyles)) {
         }
 
         /*
-            [PERUBAHAN - Soal 4] Dua class untuk style output, dibuat dengan model
-            yang lebih sederhana dan berbeda dari file pembayaran
-            (nama class, tampilan, dan tanpa animasi).
-
-            Class ini TIDAK ada di HTML awal. Dipasang lewat jQuery addClass()
-            setelah form berhasil dikirim, dan dilepas lewat removeClass()
-            saat tombol "Hapus hasil" diklik.
-
-            Dua class dipisah agar mudah dipahami (satu class = satu tugas):
-            - kotakHasil   : bentuk kotak (garis tebal di sisi kiri, latar, jarak dalam).
-            - hasilBayangan: efek bayangan agar kotak terlihat timbul.
+            class yang ditambahkan
         */
         .kotakHasil2513010757 {
             margin-top: 20px;
@@ -113,11 +103,6 @@ if (!empty($reservasiBookingStyles)) {
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12); /* bayangan tipis di sekitar kotak */
         }
 
-        /*
-            [TAMBAHAN] Pembungkus dua tombol (Simpan reservasi + Hapus hasil)
-            agar tampil sejajar. Flex dipakai karena form berupa grid 2 kolom,
-            sedangkan dua tombol cukup berdampingan dalam satu baris penuh.
-        */
         .bookingActions2513010757 {
             display: flex;
             flex-wrap: wrap;
@@ -200,30 +185,6 @@ if (!empty($reservasiBookingStyles)) {
 
 $areaBooking2513010757 = ['Lesehan', 'Meja', 'Area Outdoor', 'Meja Indoor'];
 
-/*
-    [PERUBAHAN] Variabel $namaBooking, $tanggalBooking, $jamBooking, $jumlahBooking,
-    $areaDipilih, dan $bookingValid yang tadinya dideklarasikan di sini DIHAPUS.
-    Alasannya: halaman tidak lagi reload, jadi form tidak perlu diisi ulang
-    (value="..." / selected di input dihapus), dan penanda $bookingValid tidak
-    dibutuhkan karena hasil langsung ditampilkan lalu exit.
-    Variabel-variabel itu sekarang dibuat langsung di dalam blok POST di bawah.
-*/
-
-/*
-    ===========================================================
-    [PERUBAHAN BESAR - Soal 3] Blok pemrosesan POST dipindah ke ATAS
-    dan diakhiri exit, sama seperti file pembayaran (2513010779.php).
-
-    Sebelumnya: validasi jalan, lalu halaman penuh (form + struk) dikirim ke browser.
-    Sekarang  : saat ada POST (dikirim lewat AJAX), server HANYA membalas
-                struk atau pesan error, lalu berhenti (exit).
-    Hasilnya  : jQuery bisa langsung memasukkan balasan ke #output2513010757
-                tanpa perlu menyaring bagian form (pembungkus hasilBooking
-                tidak diperlukan lagi).
-    Blok ini berada setelah "return;" untuk style, jadi tidak ikut jalan
-    saat kelompok3.php meng-include file ini untuk mengambil CSS.
-    ===========================================================
-*/
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $namaInputBooking2513010757 = $_POST['nama2513010757'] ?? '';
     $tanggalInputBooking2513010757 = $_POST['tanggal2513010757'] ?? '';
@@ -274,8 +235,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $pesanErrorBooking2513010757 = 'Silakan pilih area yang tersedia.';
     }
 
-    // [DIPINDAH] Pesan error: tadinya di atas form, sekarang jadi balasan AJAX.
-    // Jika ada error, tampilkan pesannya saja lalu berhenti (exit).
     if ($pesanErrorBooking2513010757 !== '') {
         ?>
         <p class="bookingErrorkelompok3" role="alert">
@@ -287,8 +246,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
     $jumlahBooking2513010757 = $jumlahParsedBooking2513010757;
 
-    // [DIPINDAH] Struk booking dan pesan terima kasih: tadinya di bawah form
-    // di dalam if ($bookingValid), sekarang jadi balasan AJAX. Isinya tidak diubah.
     ?>
     <section class="bookingPanelkelompok3" aria-labelledby="bookingReceiptTitlekelompok3">
         <p class="bookingEyebrowkelompok3">Struk Booking</p>
@@ -323,8 +280,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         <p>Tempat akan disiapkan sesuai detail kunjungan Anda.</p>
     </section>
     <?php
-    // [TAMBAHAN] exit: hentikan PHP di sini supaya form di bawah tidak ikut
-    // terkirim. Inilah yang membuat balasan AJAX hanya berisi struk/error.
+
     exit;
 }
 ?>
@@ -338,29 +294,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         </p>
         <img class="fotoProfil2513010757kelompok3" src="https://images.unsplash.com/photo-1574158622682-e40e69881006?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Profil2513010757" width="160" height="160" />
 
-        <!--
-            [DIHAPUS] Blok pesan error yang dulu ada di sini (di atas form)
-            sudah dipindah ke blok POST di bagian atas file.
-        -->
 
-        <!--
-            [PERUBAHAN - Soal 3] Tag form.
-            - id="form2513010757"   : DITAMBAH, supaya form bisa dipilih jQuery
-              ($("#form2513010757")) dan di-serialize() saat dikirim.
-            - name="form2513010757" : DITAMBAH, nama elemen memakai NIM (ketentuan soal 3).
-            - action                : DIUBAH dari "kelompok3.php?reservasi=booking" menjadi
-              "form_mahasiswa/2513010757.php". Alamat lama salah karena kelompok3.php
-              membaca ?konten=, bukan ?reservasi=.
-            Form tidak lagi dikirim dengan submit biasa, tapi lewat AJAX
-            (lihat script di bawah), jadi halaman tidak reload.
-        -->
         <form class="bookingFormkelompok3" id="form2513010757" name="form2513010757" method="post">
-            <!--
-                [PERUBAHAN] Atribut value="" dan "selected" yang mengisi ulang
-                form setelah submit DIHAPUS dari semua input di bawah, karena halaman
-                tidak reload sehingga isian pengguna tetap ada. Jumlah orang diberi
-                nilai awal tetap value="1".
-            -->
+
             <label class="bookingFullkelompok3" for="nama2513010757kelompok3">
                 Nama pemesan
                 <input id="nama2513010757kelompok3" name="nama2513010757" type="text" maxlength="100" required
@@ -394,15 +330,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 </select>
             </label>
 
-            <!--
-                [PERUBAHAN] Area tombol.
-                - Tombol "Simpan reservasi": type="submit" DIUBAH menjadi type="button"
-                  agar klik tidak memicu submit/reload bawaan browser. Pengiriman data
-                  ditangani jQuery. Ditambah id="kirim2513010757" dan name (pakai NIM).
-                - Tombol "Hapus hasil": TAMBAHAN BARU (id="hapus2513010757"), memanggil
-                  empty() dan removeClass() untuk menghapus output (Soal 4).
-                - Keduanya dibungkus div .bookingActions2513010757 agar sejajar.
-            -->
             <div class="bookingFullkelompok3 bookingActions2513010757">
                 <button class="bookingButtonkelompok3" id="kirim2513010757" name="kirim2513010757" type="button">
                     Simpan reservasi
@@ -414,63 +341,39 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         </form>
     </section>
 
-    <!--
-        [TAMBAHAN - Soal 3] Elemen output dengan id "output" + NIM (ketentuan soal).
-        Awalnya kosong. Diisi jQuery saat tombol Simpan diklik dan AJAX berhasil
-        (struk atau pesan error). Di sinilah addClass() dan empty() bekerja.
-        aria-live="polite" agar pembaca layar membacakan hasil baru.
-    -->
     <div id="output2513010757" aria-live="polite"></div>
 
-    <!--
-        [DIHAPUS] Pembungkus <div id="hasilBooking2513010757" hidden> beserta blok
-        if ($bookingValid) di sini sudah tidak dipakai. Struk dan error sekarang
-        dibuat di blok POST di atas (dengan exit), sama seperti file pembayaran.
-    -->
 </section>
 
-<!--
-    [TAMBAHAN - Soal 3 dan 4] Script jQuery.
-    Sebelumnya form memakai submit biasa (reload halaman). Sekarang seluruh
-    proses kirim dan tampil hasil ditangani di sini tanpa reload.
-    Script ini ada di bawah blok "return;" untuk style, jadi tidak ikut jalan
-    saat kelompok3.php meng-include file ini hanya untuk mengambil CSS.
--->
+
 <script>
     $(document).ready(function () {
-        // Klik "Simpan reservasi": validasi, kirim data lewat AJAX, tampilkan hasil
+
         $("#kirim2513010757").click(function () {
-            // Validasi bawaan browser (required, min, max, dll.).
-            // Karena tombol bukan submit, validasi harus dipanggil manual.
             if (!$("#form2513010757")[0].reportValidity()) {
                 return;
             }
 
             $.ajax({
-                url: "form_mahasiswa/2513010757.php",   // file PHP yang memvalidasi dan membuat struk
+                url: "form_mahasiswa/2513010757.php",  
                 type: "POST",
-                data: $("#form2513010757").serialize(), // ubah semua input form jadi data kirim
+                data: $("#form2513010757").serialize(),
                 success: function (result) {
-                    // [PERUBAHAN] Balasan server sekarang HANYA struk/error (berkat exit di PHP),
-                    // jadi langsung dimasukkan ke output dengan .html(). parseHTML/find
-                    // yang dipakai sebelumnya tidak diperlukan lagi.
-                    $("#output2513010757").html(result);
 
-                    // [PERUBAHAN - Soal 4] addClass: memberi style pada output.
-                    // Dua class baru (kotakHasil + hasilBayangan) didefinisikan di bagian CSS:
-                    // kotak bergaris kiri merah dan efek bayangan.
+                    $("#output2513010757").html(result);
                     $("#output2513010757").addClass("kotakHasil2513010757 hasilBayangan2513010757");
+
                 }
             });
+
         });
 
-        // Klik "Hapus hasil" [Soal 4]
-        // empty()       : menghapus isi output (struk/error)
-        // removeClass() : melepas style supaya kotak output ikut hilang
-        // [PERUBAHAN] Nama class yang dilepas disesuaikan dengan class baru di atas.
+        
         $("#hapus2513010757").click(function () {
+
             $("#output2513010757").empty();
-            //$("#output2513010757").removeClass("kotakHasil2513010757 hasilBayangan2513010757");
+            $("#output2513010757").removeClass("kotakHasil2513010757 hasilBayangan2513010757");
+
         });
     });
 </script>
