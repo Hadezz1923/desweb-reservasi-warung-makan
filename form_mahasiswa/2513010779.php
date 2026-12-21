@@ -30,44 +30,44 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $hargaSatuan2513010779 = $menuHarga2513010779[$menuDipilih2513010779] ?? 0;
     $total2513010779 = $hargaSatuan2513010779 * $jumlah2513010779;
     ?>
-    <section class="pembayaranPanelkelompok3 card" aria-labelledby="strukTitle2513010779">
-        <p class="pembayaranEyebrowkelompok3">Struk Pesanan</p>
+    <section class="pembayaranPanel2513010779 card" aria-labelledby="strukTitle2513010779">
+        <p class="pembayaranEyebrow2513010779">Struk Pesanan</p>
         <h2 id="strukTitle2513010779">Ringkasan pembayaran</h2>
-        <div class="pembayaranReceiptRowkelompok3">
+        <div class="pembayaranReceiptRow2513010779">
             <span>Nama Pemesan</span>
             <strong><?= $nama2513010779 ?></strong>
         </div>
-        <div class="pembayaranReceiptRowkelompok3">
+        <div class="pembayaranReceiptRow2513010779">
             <span>Menu</span>
             <strong><?= $menuDipilih2513010779 ?></strong>
         </div>
-        <div class="pembayaranReceiptRowkelompok3">
+        <div class="pembayaranReceiptRow2513010779">
             <span>Harga Satuan</span>
             <strong><?= $rupiah2513010779($hargaSatuan2513010779) ?></strong>
         </div>
-        <div class="pembayaranReceiptRowkelompok3">
+        <div class="pembayaranReceiptRow2513010779">
             <span>Jumlah Porsi</span>
             <strong><?= $jumlah2513010779 ?></strong>
         </div>
-        <div class="pembayaranReceiptRowkelompok3">
+        <div class="pembayaranReceiptRow2513010779">
             <span>Nomor Meja</span>
             <strong>Meja <?= $meja2513010779 ?></strong>
         </div>
-        <div class="pembayaranReceiptRowkelompok3">
+        <div class="pembayaranReceiptRow2513010779">
             <span>Metode Pembayaran</span>
             <strong><?= $metode2513010779 ?></strong>
         </div>
         <?php if ($catatan2513010779 !== ''): ?>
-            <div class="pembayaranReceiptRowkelompok3">
+            <div class="pembayaranReceiptRow2513010779">
                 <span>Catatan</span>
                 <strong><?= $catatan2513010779 ?></strong>
             </div>
         <?php endif; ?>
-        <p class="pembayaranReceiptTotalkelompok3">Total: <?= $rupiah2513010779($total2513010779) ?></p>
-        <p class="pembayaranReceiptNotekelompok3">Ini adalah simulasi pembayaran untuk pesanan Anda.</p>
+        <p class="pembayaranReceiptTotal2513010779">Total: <?= $rupiah2513010779($total2513010779) ?></p>
+        <p class="pembayaranReceiptNote2513010779">Ini adalah simulasi pembayaran untuk pesanan Anda.</p>
     </section>
 
-    <section class="pembayaranPanelkelompok3 pembayaranSuccesskelompok3 card">
+    <section class="pembayaranPanel2513010779 pembayaranSuccess2513010779 card">
         <h2>Pembayaran berhasil dicatat!</h2>
         <p>Terima kasih, <?= $nama2513010779 ?>. Pesanan Anda untuk Meja <?= $meja2513010779 ?> sudah tercatat.</p>
     </section>
@@ -75,14 +75,215 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     exit;
 }
 ?>
-<section class="pembayaranWrapperkelompok3 container-sm" aria-labelledby="pembayaranTitlekelompok3">
-    <section class="pembayaranPanelkelompok3 card">
-        <p class="pembayaranEyebrowkelompok3">Pembayaran - NIM 2513010779</p>
-        <h2 id="pembayaranTitlekelompok3">Pesan menu favorit</h2>
-        <p class="pembayaranIntrokelompok3">Isi data pesanan untuk melihat ringkasan dan total pembayaran.</p>
-        <img class="fotoProfil2513010779kelompok3" src="https://media1.tenor.com/m/YPs5Kl8GOu8AAAAd/curren-chan-uma-musume.gif" alt="GIF profil sementara Curren-chan" width="160" height="160" />
+<style>
+    .pembayaranWrapper2513010779 {
+        width: min(100% - 32px, 760px);
+        margin: 40px auto;
+        padding: 0;
+        color: #512719;
+    }
 
-        <form class="pembayaranFormkelompok3 d-grid gap-3 mt-4" id="form2513010779" name="form2513010779" method="post" action="form_mahasiswa/2513010779.php">
+    .pembayaranPanel2513010779 {
+        padding: 32px;
+        border: 1px solid rgba(100, 63, 39, .08);
+        border-radius: 20px;
+        background: #fffefd;
+        box-shadow: 0 12px 34px rgba(83, 52, 27, .08);
+        color: #512719;
+    }
+
+    .pembayaranEyebrow2513010779 {
+        margin: 0 0 8px;
+        color: #c90f2f;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+    }
+
+    .pembayaranPanel2513010779 h2 {
+        margin: 0 0 12px;
+        color: #512719;
+        font-size: 32px;
+        line-height: 1.1;
+    }
+
+    .pembayaranIntro2513010779 {
+        margin: 0;
+        color: #75594e;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .fotoProfil2513010779 {
+        display: block;
+        width: 160px;
+        height: 160px;
+        margin: 20px 0;
+        border: 4px solid #ffe8df;
+        border-radius: 8px;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .pembayaranForm2513010779 {
+        display: grid;
+        gap: 16px;
+        margin-top: 24px;
+    }
+
+    .pembayaranForm2513010779 label {
+        display: grid;
+        gap: 8px;
+        color: #512719;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .pembayaranForm2513010779 input,
+    .pembayaranForm2513010779 select,
+    .pembayaranForm2513010779 textarea {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 14px;
+        border: 1px solid #e7d5c0;
+        border-radius: 12px;
+        background: #fff;
+        color: #512719;
+        font: inherit;
+    }
+
+    .pembayaranForm2513010779 textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .pembayaranActions2513010779 {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        margin-top: 8px;
+    }
+
+    .pembayaranButton2513010779 {
+        min-height: 52px;
+        border: 0;
+        border-radius: 12px;
+        background: #c90f2f;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+    }
+
+    .pembayaranButton2513010779:hover {
+        background: #a90926;
+    }
+
+    .pembayaranResetButton2513010779 {
+        min-height: 52px;
+        padding: 0 20px;
+        border: 1px solid #dfcdb8;
+        border-radius: 12px;
+        background: #fff7eb;
+        color: #512719;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+
+    .pembayaranResetButton2513010779:hover {
+        border-color: #c90f2f;
+        background: #fff0f0;
+        color: #c90f2f;
+    }
+
+    .pembayaranReceiptRow2513010779 {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0dfc8;
+    }
+
+    .pembayaranReceiptTotal2513010779 {
+        margin: 14px 0 6px;
+        color: #c90f2f;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .pembayaranReceiptNote2513010779 {
+        margin: 0;
+        color: #75594e;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .pembayaranSuccess2513010779 {
+        border-color: #b7ddbe;
+        background: #f1fff3;
+    }
+
+    .pembayaranSuccess2513010779 h2 {
+        color: #26733a;
+    }
+
+    /* Style yang diterapkan melalui jQuery .addClass() pada #output2513010779 */
+    .outputAktif2513010779 {
+        display: grid;
+        gap: 18px;
+        margin-top: 24px;
+        padding: 20px;
+        border: 2px solid #b7ddbe;
+        border-radius: 22px;
+        background: #f7fff8;
+        box-shadow: 0 12px 30px rgba(38, 115, 58, .1);
+    }
+
+    .outputTampil2513010779 {
+        animation: fadeInOutput2513010779 220ms ease;
+    }
+
+    @keyframes fadeInOutput2513010779 {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 720px) {
+        .pembayaranActions2513010779 {
+            grid-template-columns: 1fr;
+        }
+
+        .pembayaranReceiptRow2513010779 {
+            flex-direction: column;
+            gap: 4px;
+        }
+    }
+
+    @media (max-width: 350px) {
+        .fotoProfil2513010779 {
+            border-radius: 50%;
+        }
+    }
+</style>
+
+<section class="pembayaranWrapper2513010779 container-sm" aria-labelledby="pembayaranTitle2513010779">
+    <section class="pembayaranPanel2513010779 card">
+        <p class="pembayaranEyebrow2513010779">Pembayaran - NIM 2513010779</p>
+        <h2 id="pembayaranTitle2513010779">Pesan menu favorit</h2>
+        <p class="pembayaranIntro2513010779">Isi data pesanan untuk melihat ringkasan dan total pembayaran.</p>
+        <img class="fotoProfil2513010779" src="https://media1.tenor.com/m/YPs5Kl8GOu8AAAAd/curren-chan-uma-musume.gif" alt="GIF profil sementara Curren-chan" width="160" height="160" />
+
+        <form class="pembayaranForm2513010779 d-grid gap-3 mt-4" id="form2513010779" name="form2513010779" method="post" action="form_mahasiswa/2513010779.php">
             <label class="form-label" for="nama2513010779">
                 Nama Pemesan
                 <input class="form-control" id="nama2513010779" name="nama2513010779" type="text" maxlength="100" placeholder="Masukkan nama Anda" required>
@@ -128,10 +329,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             </label>
 
             <div class="pembayaranActions2513010779">
-                <button class="pembayaranButtonkelompok3 btn btn-danger" id="kirim2513010779" name="kirim2513010779" type="button">
+                <button class="pembayaranButton2513010779 btn btn-danger" id="kirim2513010779" name="kirim2513010779" type="button">
                     Bayar dan tampilkan struk
                 </button>
-                <button class="pembayaranResetButtonkelompok3 btn btn-outline-secondary" id="hapus2513010779" name="hapus2513010779" type="button">
+                <button class="pembayaranResetButton2513010779 btn btn-outline-secondary" id="hapus2513010779" name="hapus2513010779" type="button">
                     Hapus hasil
                 </button>
             </div>
