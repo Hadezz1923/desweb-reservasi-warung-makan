@@ -239,7 +239,7 @@ if ($konten === 'reservasi') {
 
             $("#btnBookingKelompok3").click(function (e) {
                 e.preventDefault();
-                $("#kontenUtamakelompok3").load("kelompok3.php?konten=booking");
+                $("#kontenUtamakelompok3").load("form_mahasiswa/2513010757.php");
             });
 
             $("#btnPreOrderKelompok3").click(function (e) {
@@ -250,6 +250,7 @@ if ($konten === 'reservasi') {
             $("#btnPembayaranKelompok3").click(function (e) {
                 e.preventDefault();
                 $("#kontenUtamakelompok3").load("form_mahasiswa/2513010779.php");
+                
             });
         });
     </script>
