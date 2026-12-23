@@ -244,13 +244,12 @@ if ($konten === 'reservasi') {
 
             $("#btnPreOrderKelompok3").click(function (e) {
                 e.preventDefault();
-                $("#kontenUtamakelompok3").load("kelompok3.php?konten=pre-order");
+                $("#kontenUtamakelompok3").load("form_mahasiswa/2413010662.php");
             });
 
             $("#btnPembayaranKelompok3").click(function (e) {
                 e.preventDefault();
                 $("#kontenUtamakelompok3").load("form_mahasiswa/2513010779.php");
-                
             });
         });
     </script>
@@ -283,14 +282,6 @@ if ($konten === 'booking') {
     include __DIR__ . '/form_mahasiswa/2513010757.php';
     unset($reservasiBookingStyles);
     include __DIR__ . '/form_mahasiswa/2513010757.php';
-    exit;
-}
-
-if ($konten === 'pre-order') {
-    $reservasiPreOrderStyles = true;
-    include __DIR__ . '/form_mahasiswa/2413010662.php';
-    unset($reservasiPreOrderStyles);
-    include __DIR__ . '/form_mahasiswa/2413010662.php';
     exit;
 }
 ?>

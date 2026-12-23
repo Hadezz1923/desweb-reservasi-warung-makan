@@ -1,184 +1,4 @@
 <?php
-if (!empty($reservasiPreOrderStyles)) {
-    ?>
-    <style>
-        .preOrderWrapperkelompok3 {
-            width: min(100% - 64px, 900px);
-            margin: 0 auto;
-            padding: 36px 0 70px;
-            color: #512719;
-        }
-
-        .preOrderPanelkelompok3 {
-            margin-bottom: 20px;
-            padding: clamp(24px, 5vw, 40px);
-            border: 1px solid rgba(100, 63, 39, 0.08);
-            border-radius: 20px;
-            background: #fffefd;
-            box-shadow: 0 12px 34px rgba(83, 52, 27, 0.08);
-        }
-
-        .preOrderEyebrowkelompok3 {
-            margin: 0 0 8px;
-            color: #e67e22;
-            font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-        }
-
-        .preOrderPanelkelompok3 h2 {
-            margin: 0 0 12px;
-            font-size: clamp(28px, 5vw, 40px);
-        }
-
-        .preOrderIntrokelompok3,
-        .preOrderReceiptNotekelompok3 {
-            color: #75594e;
-            line-height: 1.6;
-        }
-
-        .preOrderFormkelompok3 {
-            display: grid;
-            gap: 18px;
-            margin-top: 26px;
-        }
-
-        .preOrderFormkelompok3 label {
-            display: grid;
-            gap: 8px;
-            font-weight: 700;
-        }
-
-        .preOrderFormkelompok3 input,
-        .preOrderFormkelompok3 select,
-        .preOrderFormkelompok3 textarea {
-            width: 100%;
-            min-height: 48px;
-            padding: 10px 12px;
-            border: 1px solid #dfcdb8;
-            border-radius: 10px;
-            background: #fff;
-            color: #512719;
-            font: inherit;
-        }
-
-        .preOrderFormkelompok3 textarea {
-            min-height: 80px;
-            resize: vertical;
-        }
-
-        .preOrderFormkelompok3 input:focus,
-        .preOrderFormkelompok3 select:focus,
-        .preOrderFormkelompok3 textarea:focus {
-            outline: 3px solid rgba(230, 126, 34, 0.18);
-            border-color: #e67e22;
-        }
-
-        .preOrderButtonkelompok3 {
-            min-height: 50px;
-            padding: 12px 20px;
-            border: 0;
-            border-radius: 10px;
-            background: #e67e22;
-            color: #fff;
-            cursor: pointer;
-            font: inherit;
-            font-weight: 800;
-        }
-
-        .preOrderButtonkelompok3:hover {
-            background: #d35400;
-        }
-
-        .preOrderErrorkelompok3 {
-            margin: 18px 0 0;
-            padding: 12px 14px;
-            border-radius: 10px;
-            background: #fff0f0;
-            color: #a90926;
-        }
-
-        .preOrderReceiptRowkelompok3 {
-            display: flex;
-            justify-content: space-between;
-            gap: 16px;
-            padding: 12px 0;
-            border-bottom: 1px solid #efdfc8;
-        }
-
-        .preOrderReceiptTotalkelompok3 {
-            margin-top: 8px;
-            color: #e67e22;
-            font-size: 20px;
-            font-weight: 800;
-        }
-
-        .preOrderSuccesskelompok3 {
-            border-color: #f5d6b8;
-            background: #fff8ef;
-        }
-
-        /* =====================================
-           FOTO PROFIL NIM 662
-        ===================================== */
-
-        .preOrderProfilekelompok3 {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 24px;
-        }
-
-        .preOrderProfilekelompok3 img {
-            display: block;
-            width: 110px;
-            height: 110px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 4px solid var(--cream-dark);
-        }
-
-        .preOrderProfileInfoKelompok3 {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .preOrderProfileInfoKelompok3 strong {
-            color: var(--brown);
-            font-size: 18px;
-        }
-
-        .preOrderProfileInfoKelompok3 span {
-            color: var(--brown-soft);
-            font-size: 13px;
-        }
-
-        /* NIM GENAP: TEPAT 250PX MENJADI KOTAK */
-
-        @media (max-width: 250px) {
-            .preOrderProfilekelompok3 img {
-                border-radius: 0;
-            }
-        }
-
-        @media (max-width: 720px) {
-            .preOrderWrapperkelompok3 {
-                width: min(100% - 32px, 900px);
-                padding-top: 24px;
-            }
-
-            .preOrderReceiptRowkelompok3 {
-                flex-direction: column;
-                gap: 4px;
-            }
-        }
-    </style>
-    <?php
-    return;
-}
-
 $menuHarga2413010662 = [
     'Ayam Bakar' => 25000,
     'Gado-gado' => 15000,
@@ -188,221 +8,329 @@ $menuHarga2413010662 = [
     'Sop Galantin' => 20000,
 ];
 
-$nama2413010662 = '';
-$menuDipilih2413010662 = '';
-$jumlah2413010662 = 1;
-$tanggal2413010662 = '';
-$catatan2413010662 = '';
-$pesananValid2413010662 = false;
-$pesanError2413010662 = '';
-
-if (
-    ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST'
-    && isset($_POST['preorder_submit_2413010662'])
-) {
-    $namaInput = $_POST['nama2413010662'] ?? '';
-    $menuInput = $_POST['menu2413010662'] ?? '';
-    $jumlahRaw = $_POST['jumlah2413010662'] ?? '';
-    $tanggalInput = $_POST['tanggal2413010662'] ?? '';
-    $catatanInput = $_POST['catatan2413010662'] ?? '';
-
-    $nama2413010662 = is_string($namaInput) ? trim($namaInput) : '';
-    $menuDipilih2413010662 = is_string($menuInput) ? $menuInput : '';
-    $tanggal2413010662 = is_string($tanggalInput) ? trim($tanggalInput) : '';
-    $catatan2413010662 = is_string($catatanInput) ? trim($catatanInput) : '';
-
-    $jumlahInput = is_string($jumlahRaw)
-        ? filter_var($jumlahRaw, FILTER_VALIDATE_INT)
-        : false;
-
-    if ($nama2413010662 === '') {
-        $pesanError2413010662 = 'Nama wajib diisi.';
-    } elseif (!array_key_exists($menuDipilih2413010662, $menuHarga2413010662)) {
-        $pesanError2413010662 = 'Silakan pilih menu yang tersedia.';
-    } elseif ($jumlahInput === false || $jumlahInput < 1 || $jumlahInput > 20) {
-        $pesanError2413010662 = 'Jumlah harus antara 1 sampai 20.';
-    } 
-   elseif ($tanggal2413010662 === '') {
-        $pesanError2413010662 = 'Tanggal pengambilan wajib diisi.';
-    } else {
-        $jumlah2413010662 = $jumlahInput;
-        $pesananValid2413010662 = true;
-    }
-}
-
-$rupiah2413010662 = static function (int $nilai): string {
-    return 'Rp' . number_format($nilai, 0, ',', '.');
+$rupiah2413010662 = static function (int $nilai2413010662): string {
+    return 'Rp' . number_format($nilai2413010662, 0, ',', '.');
 };
-?>
 
-<section
-    class="preOrderWrapperkelompok3"
-    aria-labelledby="preOrderTitlekelompok3"
->
-    <section class="preOrderPanelkelompok3">
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    $nama2413010662 = $_POST['nama2413010662'] ?? '';
+    $menuDipilih2413010662 = $_POST['menu2413010662'] ?? '';
+    $jumlah2413010662 = (int) ($_POST['jumlah2413010662'] ?? 1);
+    $tanggal2413010662 = $_POST['tanggal2413010662'] ?? '';
+    $catatan2413010662 = $_POST['catatan2413010662'] ?? '';
 
-        <!-- FOTO PROFIL -->
-        <div class="preOrderProfilekelompok3">
-            <img
-                src="assets/images/hadezz-store.png"
-                alt="Foto profil Hadezz"
-            >
-
-            <div class="preOrderProfileInfoKelompok3">
-                <strong>Hadezz</strong>
-                <span>Mahasiswa</span>
-                <span>NIM: 2413010662</span>
-            </div>
+    $hargaSatuan2413010662 = $menuHarga2413010662[$menuDipilih2413010662] ?? 0;
+    $total2413010662 = $hargaSatuan2413010662 * $jumlah2413010662;
+    ?>
+    <section class="preOrderPanel2413010662 card" aria-labelledby="strukTitle2413010662">
+        <p class="preOrderEyebrow2413010662">Struk Pre-Order</p>
+        <h2 id="strukTitle2413010662">Ringkasan pesanan</h2>
+        <div class="preOrderReceiptRow2413010662">
+            <span>Nama Pemesan</span>
+            <strong><?= $nama2413010662 ?></strong>
         </div>
-
-        <p class="preOrderEyebrowkelompok3">Pre-Order</p>
-
-        <h2 id="preOrderTitlekelompok3">
-            Pesan lebih awal
-        </h2>
-
-        <p class="preOrderIntrokelompok3">
-            Pilih menu favorit lebih awal agar makanan siap saat kamu tiba.
-        </p>
-
-        <?php if ($pesanError2413010662 !== ''): ?>
-            <p class="preOrderErrorkelompok3" role="alert">
-                <?= htmlspecialchars($pesanError2413010662, ENT_QUOTES, 'UTF-8') ?>
-            </p>
+        <div class="preOrderReceiptRow2413010662">
+            <span>Menu</span>
+            <strong><?= $menuDipilih2413010662 ?></strong>
+        </div>
+        <div class="preOrderReceiptRow2413010662">
+            <span>Harga Satuan</span>
+            <strong><?= $rupiah2413010662($hargaSatuan2413010662) ?></strong>
+        </div>
+        <div class="preOrderReceiptRow2413010662">
+            <span>Jumlah</span>
+            <strong><?= $jumlah2413010662 ?></strong>
+        </div>
+        <div class="preOrderReceiptRow2413010662">
+            <span>Tanggal Ambil</span>
+            <strong><?= $tanggal2413010662 ?></strong>
+        </div>
+        <?php if ($catatan2413010662 !== ''): ?>
+            <div class="preOrderReceiptRow2413010662">
+                <span>Catatan</span>
+                <strong><?= $catatan2413010662 ?></strong>
+            </div>
         <?php endif; ?>
+        <p class="preOrderReceiptTotal2413010662">Total: <?= $rupiah2413010662($total2413010662) ?></p>
+        <p class="preOrderReceiptNote2413010662">Pesanan pre-order akan disiapkan sesuai tanggal yang dipilih.</p>
+    </section>
 
-        <form
-            class="preOrderFormkelompok3"
-            method="post"
-            action="kelompok3.php?reservasi=pre-order"
-        >
-            <label>
-                Nama
-                <input
-                    name="nama2413010662"
-                    type="text"
-                    maxlength="100"
-                    required
-                    value="<?= htmlspecialchars($nama2413010662, ENT_QUOTES, 'UTF-8') ?>"
-                >
+    <section class="preOrderPanel2413010662 preOrderSuccess2413010662 card">
+        <h2>Pre-Order berhasil!</h2>
+        <p>Terima kasih, <?= $nama2413010662 ?>. Pesananmu sudah tercatat.</p>
+    </section>
+    <?php
+    exit;
+}
+?>
+<style>
+    .preOrderWrapper2413010662 {
+        width: min(100% - 32px, 760px);
+        margin: 40px auto;
+        padding: 0;
+        color: #512719;
+    }
+
+    .preOrderPanel2413010662 {
+        padding: 32px;
+        border: 1px solid rgba(100, 63, 39, .08);
+        border-radius: 20px;
+        background: #fffefd;
+        box-shadow: 0 12px 34px rgba(83, 52, 27, .08);
+        color: #512719;
+    }
+
+    .preOrderEyebrow2413010662 {
+        margin: 0 0 8px;
+        color: #c90f2f;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+    }
+
+    .preOrderPanel2413010662 h2 {
+        margin: 0 0 12px;
+        color: #512719;
+        font-size: 32px;
+        line-height: 1.1;
+    }
+
+    .preOrderIntro2413010662,
+    .preOrderReceiptNote2413010662 {
+        margin: 0;
+        color: #75594e;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .fotoProfil2413010662 {
+        display: block;
+        width: 160px;
+        height: 160px;
+        margin: 20px 0;
+        border: 4px solid #ffe8df;
+        border-radius: 8px;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .preOrderForm2413010662 {
+        display: grid;
+        gap: 16px;
+        margin-top: 24px;
+    }
+
+    .preOrderForm2413010662 label {
+        display: grid;
+        gap: 8px;
+        color: #512719;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .preOrderForm2413010662 input,
+    .preOrderForm2413010662 select,
+    .preOrderForm2413010662 textarea {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 14px;
+        border: 1px solid #e7d5c0;
+        border-radius: 12px;
+        background: #fff;
+        color: #512719;
+        font: inherit;
+    }
+
+    .preOrderForm2413010662 textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .preOrderActions2413010662 {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        margin-top: 8px;
+    }
+
+    .preOrderButton2413010662 {
+        min-height: 52px;
+        border: 0;
+        border-radius: 12px;
+        background: #c90f2f;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+    }
+
+    .preOrderButton2413010662:hover {
+        background: #a90926;
+    }
+
+    .preOrderResetButton2413010662 {
+        min-height: 52px;
+        padding: 0 20px;
+        border: 1px solid #dfcdb8;
+        border-radius: 12px;
+        background: #fff7eb;
+        color: #512719;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .preOrderResetButton2413010662:hover {
+        border-color: #c90f2f;
+        background: #fff0f0;
+        color: #c90f2f;
+    }
+
+    .preOrderReceiptRow2413010662 {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0dfc8;
+    }
+
+    .preOrderReceiptTotal2413010662 {
+        margin: 14px 0 6px;
+        color: #c90f2f;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .preOrderSuccess2413010662 {
+        border-color: #b7ddbe;
+        background: #f1fff3;
+    }
+
+    .preOrderSuccess2413010662 h2 {
+        color: #26733a;
+    }
+
+    .kotakHasil2413010662 {
+        display: grid;
+        gap: 18px;
+        margin-top: 24px;
+        padding: 20px;
+        border-left: 6px solid #c90f2f;
+        border-radius: 22px;
+        background: #fff3e6;
+    }
+
+    .hasilBayangan2413010662 {
+        box-shadow: 0 6px 16px rgba(0, 0, 0, .12);
+        animation: fadeInOutput2413010662 220ms ease;
+    }
+
+    @keyframes fadeInOutput2413010662 {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 720px) {
+        .preOrderActions2413010662 {
+            grid-template-columns: 1fr;
+        }
+
+        .preOrderReceiptRow2413010662 {
+            flex-direction: column;
+            gap: 4px;
+        }
+    }
+
+    @media (max-width: 350px) {
+        .fotoProfil2413010662 {
+            border-radius: 50%;
+        }
+    }
+</style>
+
+<section class="preOrderWrapper2413010662 container-sm" aria-labelledby="preOrderTitle2413010662">
+    <section class="preOrderPanel2413010662 card">
+        <p class="preOrderEyebrow2413010662">Pre-Order - NIM 2413010662</p>
+        <h2 id="preOrderTitle2413010662">Pesan lebih awal</h2>
+        <p class="preOrderIntro2413010662">Pilih menu favorit lebih awal agar makanan siap saat kamu tiba.</p>
+        <img class="fotoProfil2413010662" src="assets/images/hadezz-store.png" alt="Foto profil 2413010662" width="160" height="160" />
+
+        <form class="preOrderForm2413010662 d-grid gap-3 mt-4" id="form2413010662" name="form2413010662" method="post" action="form_mahasiswa/2413010662.php">
+            <label class="form-label" for="nama2413010662">
+                Nama Pemesan
+                <input class="form-control" id="nama2413010662" name="nama2413010662" type="text" maxlength="100" placeholder="Masukkan nama Anda" required>
             </label>
 
-            <label>
-                Menu
-                <select name="menu2413010662" required>
+            <label class="form-label" for="menu2413010662">
+                Menu Makanan
+                <select class="form-select" id="menu2413010662" name="menu2413010662" required>
                     <option value="">Pilih menu</option>
-
-                    <?php foreach ($menuHarga2413010662 as $nm => $hr): ?>
-                        <option
-                            value="<?= htmlspecialchars($nm, ENT_QUOTES, 'UTF-8') ?>"
-                            <?= $menuDipilih2413010662 === $nm ? 'selected' : '' ?>
-                        >
-                            <?= htmlspecialchars($nm, ENT_QUOTES, 'UTF-8') ?>
-                            — <?= $rupiah2413010662($hr) ?>
+                    <?php foreach ($menuHarga2413010662 as $namaMenu2413010662 => $harga2413010662): ?>
+                        <option value="<?= $namaMenu2413010662 ?>">
+                            <?= $namaMenu2413010662 ?> - <?= $rupiah2413010662($harga2413010662) ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
             </label>
 
-            <label>
+            <label class="form-label" for="jumlah2413010662">
                 Jumlah
-                <input
-                    name="jumlah2413010662"
-                    type="number"
-                    min="1"
-                    max="20"
-                    required
-                    value="<?= htmlspecialchars((string) $jumlah2413010662, ENT_QUOTES, 'UTF-8') ?>"
-                >
+                <input class="form-control" id="jumlah2413010662" name="jumlah2413010662" type="number" min="1" max="20" value="1" required>
             </label>
 
-            <label>
+            <label class="form-label" for="tanggal2413010662">
                 Tanggal Ambil
-                <input
-                    name="tanggal2413010662"
-                    type="date"
-                    required
-                    value="<?= htmlspecialchars($tanggal2413010662, ENT_QUOTES, 'UTF-8') ?>"
-                >
+                <input class="form-control" id="tanggal2413010662" name="tanggal2413010662" type="date" required>
             </label>
 
-            <label>
-                Catatan (opsional)
-                <textarea
-                    name="catatan2413010662"
-                    placeholder="Contoh: tanpa sambal"
-                ><?= htmlspecialchars($catatan2413010662, ENT_QUOTES, 'UTF-8') ?></textarea>
+            <label class="form-label" for="catatan2413010662">
+                Catatan (Opsional)
+                <textarea class="form-control" id="catatan2413010662" name="catatan2413010662" maxlength="200" placeholder="Contoh: tanpa sambal"></textarea>
             </label>
 
-            <button
-                class="preOrderButtonkelompok3"
-                type="submit"
-                name="preorder_submit_2413010662"
-            >
-                Pesan Pre-Order
-            </button>
+            <div class="preOrderActions2413010662">
+                <button class="preOrderButton2413010662 btn btn-danger" id="kirim2413010662" name="kirim2413010662" type="button">
+                    Pesan Pre-Order
+                </button>
+                <button class="preOrderResetButton2413010662 btn btn-outline-secondary" id="hapus2413010662" name="hapus2413010662" type="button">
+                    Hapus hasil
+                </button>
+            </div>
         </form>
     </section>
 
-    <?php if ($pesananValid2413010662): ?>
-        <?php
-        $total2413010662 =
-            $menuHarga2413010662[$menuDipilih2413010662] * $jumlah2413010662;
-        ?>
-
-        <section
-            class="preOrderPanelkelompok3"
-            aria-labelledby="strukPreOrderkelompok3"
-        >
-            <p class="preOrderEyebrowkelompok3">Struk Pre-Order</p>
-
-            <h2 id="strukPreOrderkelompok3">
-                Ringkasan pesanan
-            </h2>
-
-            <div class="preOrderReceiptRowkelompok3">
-                <span>Nama</span>
-                <strong><?= htmlspecialchars($nama2413010662, ENT_QUOTES, 'UTF-8') ?></strong>
-            </div>
-
-            <div class="preOrderReceiptRowkelompok3">
-                <span>Menu</span>
-                <strong><?= htmlspecialchars($menuDipilih2413010662, ENT_QUOTES, 'UTF-8') ?></strong>
-            </div>
-
-            <div class="preOrderReceiptRowkelompok3">
-                <span>Jumlah</span>
-                <strong><?= $jumlah2413010662 ?></strong>
-            </div>
-
-            <div class="preOrderReceiptRowkelompok3">
-                <span>Tanggal Ambil</span>
-                <strong><?= htmlspecialchars($tanggal2413010662, ENT_QUOTES, 'UTF-8') ?></strong>
-            </div>
-
-            <?php if ($catatan2413010662 !== ''): ?>
-                <div class="preOrderReceiptRowkelompok3">
-                    <span>Catatan</span>
-                    <strong><?= htmlspecialchars($catatan2413010662, ENT_QUOTES, 'UTF-8') ?></strong>
-                </div>
-            <?php endif; ?>
-
-            <p class="preOrderReceiptTotalkelompok3">
-                Total: <?= $rupiah2413010662($total2413010662) ?>
-            </p>
-
-            <p class="preOrderReceiptNotekelompok3">
-                Pesanan pre-order akan disiapkan sesuai tanggal yang dipilih.
-            </p>
-        </section>
-
-        <section class="preOrderPanelkelompok3 preOrderSuccesskelompok3">
-            <h2>Pre-Order berhasil!</h2>
-
-            <p>
-                Terima kasih, <?= htmlspecialchars($nama2413010662, ENT_QUOTES, 'UTF-8') ?>.
-                Pesananmu sudah tercatat.
-            </p>
-        </section>
-    <?php endif; ?>
+    <div id="output2413010662" aria-live="polite"></div>
 </section>
+
+<script>
+    $(document).ready(function () {
+        $("#kirim2413010662").click(function () {
+            if (!$("#form2413010662")[0].reportValidity()) {
+                return;
+            }
+
+            $.ajax({
+                url: "form_mahasiswa/2413010662.php",
+                type: "POST",
+                data: $("#form2413010662").serialize(),
+                success: function (result) {
+                    $("#output2413010662").html(result);
+                    $("#output2413010662").addClass("kotakHasil2413010662 hasilBayangan2413010662");
+                }
+            });
+        });
+
+        $("#hapus2413010662").click(function () {
+            $("#output2413010662").empty();
+            $("#output2413010662").removeClass("kotakHasil2413010662 hasilBayangan2413010662");
+        });
+    });
+</script>
