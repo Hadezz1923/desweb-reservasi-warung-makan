@@ -221,7 +221,8 @@ if (
         $pesanError2413010662 = 'Silakan pilih menu yang tersedia.';
     } elseif ($jumlahInput === false || $jumlahInput < 1 || $jumlahInput > 20) {
         $pesanError2413010662 = 'Jumlah harus antara 1 sampai 20.';
-    } elseif ($tanggal2413010662 === '') {
+    } 
+   elseif ($tanggal2413010662 === '') {
         $pesanError2413010662 = 'Tanggal pengambilan wajib diisi.';
     } else {
         $jumlah2413010662 = $jumlahInput;
