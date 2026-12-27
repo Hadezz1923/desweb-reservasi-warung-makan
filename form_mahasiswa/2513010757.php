@@ -6,12 +6,12 @@ $areaList2513010757 = [
     'Meja Indoor',
 ];
 
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-    $nama2513010757 = $_POST['nama2513010757'] ?? '';
-    $tanggal2513010757 = $_POST['tanggal2513010757'] ?? '';
-    $jam2513010757 = $_POST['jam2513010757'] ?? '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nama2513010757 = $_POST['nama2513010757'];
+    $tanggal2513010757 = $_POST['tanggal2513010757'];
+    $jam2513010757 = $_POST['jam2513010757'];
     $jumlah2513010757 = (int) ($_POST['jumlah2513010757'] ?? 1);
-    $area2513010757 = $_POST['area2513010757'] ?? '';
+    $area2513010757 = $_POST['area2513010757'];
 
     $tanggalTampil2513010757 = date('d-m-Y', strtotime($tanggal2513010757));
     ?>

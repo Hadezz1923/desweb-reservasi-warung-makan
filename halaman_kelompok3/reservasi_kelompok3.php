@@ -31,7 +31,7 @@
 
         $("#btnBookingKelompok3").click(function (e) {
             e.preventDefault();
-            $("#kontenUtamakelompok3").load("/form_mahasiswa/2513010757.php");
+            $("#kontenUtamakelompok3").load("form_mahasiswa/2513010757.php");
         });
 
         $("#btnPreOrderKelompok3").click(function (e) {
