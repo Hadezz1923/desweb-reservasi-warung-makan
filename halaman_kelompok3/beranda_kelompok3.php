@@ -1,4 +1,4 @@
-<section class="herokelompok3" section-wrapkelompok3" id="homekelompok3">
+<section class="herokelompok3 section-wrapkelompok3" id="homekelompok3">
     <div class="hero-copykelompok3">
         <p class="eyebrowkelompok3">
             HANGAT, LEZAT, DAN SELALU DIRINDUKAN

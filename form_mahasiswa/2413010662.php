@@ -12,14 +12,14 @@ $rupiah2413010662 = static function (int $nilai2413010662): string {
     return 'Rp' . number_format($nilai2413010662, 0, ',', '.');
 };
 
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-    $nama2413010662 = $_POST['nama2413010662'] ?? '';
-    $menuDipilih2413010662 = $_POST['menu2413010662'] ?? '';
-    $jumlah2413010662 = (int) ($_POST['jumlah2413010662'] ?? 1);
-    $tanggal2413010662 = $_POST['tanggal2413010662'] ?? '';
-    $catatan2413010662 = $_POST['catatan2413010662'] ?? '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nama2413010662 = $_POST['nama2413010662'];
+    $menuDipilih2413010662 = $_POST['menu2413010662'];
+    $jumlah2413010662 = (int) ($_POST['jumlah2413010662']);
+    $tanggal2413010662 = $_POST['tanggal2413010662'];
+    $catatan2413010662 = $_POST['catatan2413010662'];
 
-    $hargaSatuan2413010662 = $menuHarga2413010662[$menuDipilih2413010662] ?? 0;
+    $hargaSatuan2413010662 = $menuHarga2413010662[$menuDipilih2413010662];
     $total2413010662 = $hargaSatuan2413010662 * $jumlah2413010662;
     ?>
     <section class="preOrderPanel2413010662 card" aria-labelledby="strukTitle2413010662">
@@ -96,8 +96,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         line-height: 1.1;
     }
 
-    .preOrderIntro2413010662,
-    .preOrderReceiptNote2413010662 {
+    .preOrderIntro2413010662 {
         margin: 0;
         color: #75594e;
         font-size: 14px;
@@ -179,6 +178,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         font-size: 15px;
         font-weight: 700;
         cursor: pointer;
+        transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
     }
 
     .preOrderResetButton2413010662:hover {
@@ -202,6 +202,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         font-weight: 800;
     }
 
+    .preOrderReceiptNote2413010662 {
+        margin: 0;
+        color: #75594e;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
     .preOrderSuccess2413010662 {
         border-color: #b7ddbe;
         background: #f1fff3;
@@ -211,18 +218,19 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         color: #26733a;
     }
 
-    .kotakHasil2413010662 {
+    /* Style yang diterapkan melalui jQuery .addClass() pada #output2413010662 */
+    .outputAktif2413010662 {
         display: grid;
         gap: 18px;
         margin-top: 24px;
         padding: 20px;
-        border-left: 6px solid #c90f2f;
+        border: 2px solid #b7ddbe;
         border-radius: 22px;
-        background: #fff3e6;
+        background: #f7fff8;
+        box-shadow: 0 12px 30px rgba(38, 115, 58, .1);
     }
 
-    .hasilBayangan2413010662 {
-        box-shadow: 0 6px 16px rgba(0, 0, 0, .12);
+    .outputTampil2413010662 {
         animation: fadeInOutput2413010662 220ms ease;
     }
 
@@ -282,7 +290,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             </label>
 
             <label class="form-label" for="jumlah2413010662">
-                Jumlah
+                Jumlah pesanan
                 <input class="form-control" id="jumlah2413010662" name="jumlah2413010662" type="number" min="1" max="20" value="1" required>
             </label>
 
@@ -301,7 +309,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                     Pesan Pre-Order
                 </button>
                 <button class="preOrderResetButton2413010662 btn btn-outline-secondary" id="hapus2413010662" name="hapus2413010662" type="button">
-                    Hapus hasil
+                    Hapus cetakan struk
                 </button>
             </div>
         </form>
@@ -323,14 +331,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 data: $("#form2413010662").serialize(),
                 success: function (result) {
                     $("#output2413010662").html(result);
-                    $("#output2413010662").addClass("kotakHasil2413010662 hasilBayangan2413010662");
+                    $("#output2413010662").addClass("outputAktif2413010662 outputTampil2413010662");
                 }
             });
         });
 
         $("#hapus2413010662").click(function () {
             $("#output2413010662").empty();
-            $("#output2413010662").removeClass("kotakHasil2413010662 hasilBayangan2413010662");
+            $("#output2413010662").removeClass("outputAktif2413010662 outputTampil2413010662");
         });
     });
 </script>
