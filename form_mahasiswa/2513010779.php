@@ -19,15 +19,15 @@ $rupiah2513010779 = static function (int $nilai2513010779): string {
     return 'Rp' . number_format($nilai2513010779, 0, ',', '.');
 };
 
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-    $nama2513010779 = $_POST['nama2513010779'] ?? '';
-    $menuDipilih2513010779 = $_POST['menu2513010779'] ?? '';
-    $jumlah2513010779 = (int) ($_POST['jumlah2513010779'] ?? 1);
-    $meja2513010779 = (int) ($_POST['meja2513010779'] ?? 1);
-    $metode2513010779 = $_POST['metode2513010779'] ?? '';
-    $catatan2513010779 = $_POST['catatan2513010779'] ?? '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nama2513010779 = $_POST['nama2513010779'];
+    $menuDipilih2513010779 = $_POST['menu2513010779'];
+    $jumlah2513010779 = (int) ($_POST['jumlah2513010779']);
+    $meja2513010779 = (int) ($_POST['meja2513010779']);
+    $metode2513010779 = $_POST['metode2513010779'];
+    $catatan2513010779 = $_POST['catatan2513010779'];
 
-    $hargaSatuan2513010779 = $menuHarga2513010779[$menuDipilih2513010779] ?? 0;
+    $hargaSatuan2513010779 = $menuHarga2513010779[$menuDipilih2513010779];
     $total2513010779 = $hargaSatuan2513010779 * $jumlah2513010779;
     ?>
     <section class="pembayaranPanel2513010779 card" aria-labelledby="strukTitle2513010779">
